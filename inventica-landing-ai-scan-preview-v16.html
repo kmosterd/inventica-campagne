@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gratis Lite QuickScan (30–45 min) | AI-automatisering | Inventica</title>
+  <meta name="description" content="Voor groothandel & logistiek. Ontdek in 30–45 min waar AI jullie processen direct kan automatiseren, zonder systeemtoegang." />
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --text:#e9eef8;
+      --muted:#b7c3d8;
+      --line:rgba(255,255,255,.14);
+      --brand:#7c5cff;
+      --brand2:#19d3ff;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+      --max: 1120px;
+
+      /* paper */
+      --paper: rgba(255,255,255,.08);
+      --paper2: rgba(255,255,255,.12);
+      --paperBorder: rgba(255,255,255,.18);
+
+      /* stronger section tints */
+      --tA1: rgba(124,92,255,.18);
+      --tA2: rgba(124,92,255,.08);
+      --tB1: rgba(25,211,255,.18);
+      --tB2: rgba(25,211,255,.07);
+      --tC1: rgba(255,209,102,.18);
+      --tC2: rgba(255,209,102,.06);
+      --tD1: rgba(57,217,138,.18);
+      --tD2: rgba(57,217,138,.06);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(1000px 520px at 15% 0%, rgba(124,92,255,.25), transparent 60%),
+        radial-gradient(900px 520px at 90% 10%, rgba(25,211,255,.20), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 22px}
+
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(160%) blur(10px);
+      background:rgba(11,15,23,.62);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:14px}
+    .logo{font-weight:850; letter-spacing:.2px}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:11px 14px; border-radius:999px; border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      text-decoration:none; font-weight:650; color:inherit;
+      cursor:pointer;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover{transform: translateY(-1px); background:rgba(255,255,255,.10)}
+    .btn.primary{
+      border-color: rgba(124,92,255,.55);
+      background: linear-gradient(90deg, rgba(124,92,255,.95), rgba(25,211,255,.80));
+      color:#07101a;
+      box-shadow: 0 10px 30px rgba(124,92,255,.25);
+    }
+
+    /* HERO */
+    .hero{padding:52px 0 18px}
+    .kicker{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .pill{font-size:12px; font-weight:850; text-transform:uppercase; letter-spacing:.14em; padding:8px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.06)}
+    .pill.brand{border-color:rgba(124,92,255,.55); background:rgba(124,92,255,.18)}
+    .pill.soft{border-color:rgba(25,211,255,.45); background:rgba(25,211,255,.14)}
+
+    h1{font-size:46px; line-height:1.05; margin:14px 0 12px; letter-spacing:-.02em}
+    .sub{font-size:19px; color:var(--muted); max-width:86ch; margin:0}
+
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
+
+    /* layout */
+    .grid3{display:grid; grid-template-columns: repeat(3, 1fr); gap:12px}
+    .grid2{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+
+    /* section */
+    .section{padding:30px 0; border-top:1px solid var(--line)}
+
+    .band{
+      border:1px solid var(--paperBorder);
+      border-radius:calc(var(--radius) + 6px);
+      padding:22px;
+      box-shadow: var(--shadow);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      position:relative;
+      overflow:hidden;
+    }
+    .band:before{
+      content:"";
+      position:absolute;
+      inset:-120px -120px auto auto;
+      width:280px; height:280px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.16), transparent 60%);
+      opacity:.30;
+      transform: rotate(15deg);
+      pointer-events:none;
+    }
+    .band.tintA{background: linear-gradient(180deg, var(--tA1), var(--tA2), rgba(255,255,255,.03))}
+    .band.tintB{background: linear-gradient(180deg, var(--tB1), var(--tB2), rgba(255,255,255,.03))}
+    .band.tintC{background: linear-gradient(180deg, var(--tC1), var(--tC2), rgba(255,255,255,.03))}
+    .band.tintD{background: linear-gradient(180deg, var(--tD1), var(--tD2), rgba(255,255,255,.03))}
+
+    .sectionHead{display:flex; gap:12px; align-items:flex-start}
+    .badge{
+      flex:0 0 auto;
+      width:36px; height:36px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.08);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .badge svg{width:18px; height:18px}
+
+    h2{font-size:24px; margin:0 0 10px; letter-spacing:-.01em}
+    h3{font-size:18px; margin:0 0 8px}
+
+    .paper{
+      padding:16px;
+      border-radius:16px;
+      border:1px solid var(--paperBorder);
+      background: linear-gradient(180deg, var(--paper2), var(--paper));
+    }
+
+    .paper b{display:block}
+    .paper span{color:var(--muted); font-size:13px}
+
+    ul{margin:10px 0 0; padding-left:18px; color:var(--muted)}
+    li{margin:7px 0}
+
+    .callout{margin-top:12px; padding:14px; border-radius:16px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06)}
+    .callout b{display:block}
+    .callout .mini{margin-top:6px; color:var(--muted); font-size:13px}
+
+    /* Flow stepper */
+    .flow{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px}
+    .flowStep{display:flex; gap:10px; align-items:center; padding:10px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06)}
+    .flowIcon{width:28px; height:28px; border-radius:10px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); display:flex; align-items:center; justify-content:center}
+    .flowIcon svg{width:16px; height:16px}
+    .flowText{font-size:12px; color:var(--muted); line-height:1.35}
+    .flowText b{display:block; font-size:13px; color:var(--text)}
+    .flowArrow{color:rgba(255,255,255,.45); font-weight:900; padding:0 4px}
+
+    /* REPORT PREVIEW (white pdf) */
+    .reportWrap{display:grid; grid-template-columns: .95fr 1.05fr; gap:12px; margin-top:14px; align-items:start}
+
+    .pdfMock{
+      border-radius:18px;
+      border:1px solid rgba(0,0,0,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,1), rgba(247,248,252,1));
+      box-shadow: 0 22px 70px rgba(0,0,0,.55);
+      padding:16px;
+      min-height:340px;
+      position:relative;
+      color:#0b1220;
+    }
+
+    .pdfHeader{display:flex; justify-content:space-between; gap:10px; align-items:flex-start}
+    .pdfTitle{font-weight:900; letter-spacing:-.01em; font-size:14px}
+    .pdfSub{margin-top:4px; font-size:11px; color:rgba(11,18,32,.60)}
+    .pdfBadge{font-size:10px; letter-spacing:.14em; font-weight:900; padding:7px 8px; border-radius:999px; border:1px solid rgba(124,92,255,.30); background:rgba(124,92,255,.10); color:rgba(20,20,35,.80)}
+
+    .pdfGrid{display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:12px}
+    .metric{border:1px solid rgba(0,0,0,.08); background:rgba(255,255,255,.80); border-radius:14px; padding:12px}
+    .metric .l{font-size:11px; color:rgba(11,18,32,.65)}
+    .metric .v{font-size:26px; font-weight:950; margin-top:6px; letter-spacing:-.02em}
+    .metric .s{font-size:11px; color:rgba(11,18,32,.55); margin-top:2px}
+
+    .gauge{display:flex; gap:10px; align-items:center; margin-top:10px}
+    .ring{width:44px; height:44px; border-radius:999px; background: conic-gradient(#7c5cff 0 40%, rgba(11,18,32,.10) 40% 100%); border:1px solid rgba(0,0,0,.08)}
+    .ring.b{background: conic-gradient(#19d3ff 0 42%, rgba(11,18,32,.10) 42% 100%)}
+
+    .pdfTable{margin-top:12px; border:1px solid rgba(0,0,0,.08); border-radius:14px; overflow:hidden}
+    .pdfRow{display:grid; grid-template-columns: auto 1fr auto; gap:10px; padding:10px 12px; border-bottom:1px solid rgba(0,0,0,.06); background:rgba(255,255,255,.90)}
+    .pdfRow:last-child{border-bottom:none}
+    .pillMini{font-size:10px; font-weight:900; padding:4px 7px; border-radius:999px; border:1px solid rgba(25,211,255,.35); background:rgba(25,211,255,.10); color:rgba(11,18,32,.70)}
+    .pdfRow b{font-size:12px}
+    .pdfRow span{font-size:11px; color:rgba(11,18,32,.60)}
+
+    .pdfFooter{position:absolute; left:16px; right:16px; bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:10px}
+    .pdfFootNote{font-size:10px; color:rgba(11,18,32,.55)}
+    .pdfBrand{font-size:10px; letter-spacing:.12em; font-weight:900; color:rgba(11,18,32,.45)}
+
+    /* form */
+    form{display:grid; gap:10px; margin-top:12px}
+    label{font-size:12px; color:var(--muted); font-weight:750}
+    input, textarea{width:100%; padding:12px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.20); background:rgba(11,15,23,.40); color:var(--text); outline:none}
+    textarea{min-height:84px; resize:vertical}
+    .two{display:grid; grid-template-columns: 1fr 1fr; gap:10px}
+
+    .safe{margin-top:10px; padding:12px; border-radius:14px; border:1px solid rgba(25,211,255,.28); background:rgba(25,211,255,.12)}
+    .safe b{display:block}
+    .safe span{color:var(--muted); font-size:12px}
+
+    /* trust */
+    .trustbar{display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-top:12px}
+    .trust{padding:12px; border-radius:14px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06)}
+    .trust .n{font-weight:900; font-size:16px}
+    .trust .t{color:var(--muted); font-size:12px; margin-top:2px}
+
+    .note{color:var(--muted); font-size:12px; margin-top:10px}
+
+    /* reveal */
+    .reveal{opacity:0; transform: translateY(12px); transition: opacity .55s ease, transform .55s ease}
+    .reveal.in{opacity:1; transform: translateY(0)}
+
+    /* progressive disclosure */
+    .hidden{display:none}
+
+    footer{padding:28px 0; color:var(--muted); border-top:1px solid var(--line)}
+
+    @media (max-width: 980px){
+      h1{font-size:36px}
+      .grid3{grid-template-columns:1fr}
+      .grid2{grid-template-columns:1fr}
+      .trustbar{grid-template-columns:1fr 1fr}
+      .two{grid-template-columns:1fr}
+      .band{padding:16px}
+      .reportWrap{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <div class="logo">Inventica</div>
+        <a class="btn primary" href="#start">Plan gratis Lite QuickScan</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker">
+          <span class="pill brand">Voor groothandel & logistiek</span>
+          <span class="pill">Gratis Lite QuickScan</span>
+          <span class="pill">30–45 min</span>
+          <span class="pill soft">Zonder systeemtoegang</span>
+        </div>
+
+        <h1>Ontdek in 30–45 min waar AI jullie processen direct kan automatiseren.</h1>
+        <p class="sub">In één korte QuickScan zie je precies waar tijd weglekt, waar fouten ontstaan, en waar AI slim kan automatiseren zonder dat je systemen hoeft open te stellen.</p>
+
+        <div class="grid3" style="margin-top:16px">
+          <div class="paper reveal" data-reveal><b>✔ 3–5 concrete AI-automatiseringskansen</b><span>Specifiek voor jouw proces.</span></div>
+          <div class="paper reveal" data-reveal><b>✔ Tijdwinst-inschatting</b><span>Uren/week + minder handwerk.</span></div>
+          <div class="paper reveal" data-reveal><b>✔ Advies voor de volgende stap</b><span>(optioneel)</span></div>
+        </div>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="#start">Plan gratis Lite QuickScan</a>
+          <a class="btn" href="#waarom">Waarom?</a>
+          <a class="btn" href="#hoe">Hoe werkt het?</a>
+          <a class="btn" href="#report">Rapport preview</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="section" id="waarom">
+      <div class="wrap">
+        <div class="band tintA">
+          <h2>Waarom bedrijven deze QuickScan doen</h2>
+          <div class="grid2" style="margin-top:12px">
+            <div class="paper reveal" data-reveal>
+              <ul>
+                <li>verloren leads automatisch oppakken</li>
+                <li>orderverwerking foutloos(er) maken</li>
+                <li>backofficehandwerk verminderen</li>
+                <li>statusvragen automatiseren</li>
+              </ul>
+            </div>
+            <div class="paper reveal" data-reveal>
+              <ul>
+                <li>uitzonderingen sneller afhandelen</li>
+                <li>copy-paste werk tussen systemen schrappen</li>
+                <li>grip krijgen op processen die zijn “vastgeslibd”</li>
+              </ul>
+            </div>
+          </div>
+          <div class="note">AI helpt precies daar waar het meeste handwerk, ruis en vertraging ontstaat.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section class="section" id="hoe">
+      <div class="wrap">
+        <div class="band tintB">
+          <h2>Hoe werkt de QuickScan? (simpel & transparant)</h2>
+          <div class="grid3" style="margin-top:12px">
+            <div class="paper reveal" data-reveal><b>1: Je vult 5–10 vragen in</b><span>Orders • retouren • facturen • statusvragen • uitzonderingen</span></div>
+            <div class="paper reveal" data-reveal><b>2: We lopen je workflow globaal door</b><span>30–45 min. Tijdwinst, foutreductie, procesversnelling, klantcommunicatie.</span></div>
+            <div class="paper reveal" data-reveal><b>3: Je ontvangt kansen + impact</b><span>3–5 kansen + uren/week + vervolgstap (optioneel).</span></div>
+          </div>
+          <div class="callout reveal" data-reveal>
+            <b>Flow</b>
+            <div class="mini">Je doorloopt 3 simpele stappen. De vragenlijst mag je meteen invullen of later afronden via e-mail.</div>
+
+            <div class="flow" role="list" aria-label="QuickScan flow">
+              <div class="flowStep" role="listitem">
+                <div class="flowIcon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path fill="white" opacity=".9" d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg>
+                </div>
+                <div class="flowText"><b>1) Aanmelden</b>Gegevens indienen</div>
+              </div>
+
+              <div class="flowArrow" aria-hidden="true">→</div>
+
+              <div class="flowStep" role="listitem">
+                <div class="flowIcon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path fill="white" opacity=".9" d="M7 11h10v2H7v-2zm12-7h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V9h14v11z"/></svg>
+                </div>
+                <div class="flowText"><b>2) Tijdslot</b>Plan resultaten bespreken</div>
+              </div>
+
+              <div class="flowArrow" aria-hidden="true">→</div>
+
+              <div class="flowStep" role="listitem">
+                <div class="flowIcon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path fill="white" opacity=".9" d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-8 14H7v-2h4v2zm6-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                </div>
+                <div class="flowText"><b>3) Next actions</b>3–5 kansen + PDF</div>
+              </div>
+            </div>
+          </div>
+          <div class="note">Geen verplichting. Geen systeemtoegang. Geen gedoe.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WIN AREAS -->
+    <section class="section" id="winst">
+      <div class="wrap">
+        <div class="band tintC">
+          <h2>Waar zit meestal de grootste winst? (met praktijkvoorbeelden)</h2>
+          <p class="sub" style="font-size:16px">In groothandel/logistiek komen we vaak dezelfde drie tijdvreters tegen. Dat zijn precies de gebieden waar AI de meeste impact maakt.</p>
+
+          <div class="grid3" style="margin-top:14px">
+            <div class="paper reveal" data-reveal>
+              <h3>1) Uitzonderingen & ad-hoc</h3>
+              <div class="note"><b>Voorbeelden:</b> order mist info • retour buiten policy • afwijkende factuur • last-minute wijziging</div>
+              <div class="note"><b>AI automatiseert:</b> ontbrekende info herkennen/aanvullen • afwijkingen signaleren • voorbereiding voor medewerker</div>
+              <div style="margin-top:10px"><b>Gem. besparing:</b> 5–12 uur/week</div>
+            </div>
+            <div class="paper reveal" data-reveal>
+              <h3>2) Statusvragen & onderbrekingen</h3>
+              <div class="note"><b>Voorbeelden:</b> “is mijn order al verstuurd?” • nalevering • interne vragen</div>
+              <div class="note"><b>AI automatiseert:</b> statusupdates genereren/versturen • interne vragen beantwoorden</div>
+              <div style="margin-top:10px"><b>Gem. besparing:</b> 3–8 uur/week</div>
+            </div>
+            <div class="paper reveal" data-reveal>
+              <h3>3) Copy-paste & correcties</h3>
+              <div class="note"><b>Voorbeelden:</b> overtypen • PDF’s uitlezen • adressen/orderregels corrigeren • data matchen</div>
+              <div class="note"><b>AI automatiseert:</b> info uitlezen • matchen met ERP • correcties voorstellen/toepassen</div>
+              <div style="margin-top:10px"><b>Gem. besparing:</b> 3–10 uur/week</div>
+            </div>
+          </div>
+
+          <div class="note">In de QuickScan bepalen we wat realistisch is bij jullie (volume, complexiteit, datakwaliteit, systemen).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORT PREVIEW (kept) -->
+    <section class="section" id="report">
+      <div class="wrap">
+        <div class="band tintD">
+          <h2>Preview: het rapport dat je krijgt</h2>
+          <div class="note">De PDF is een korte, scanbare 1‑pager met scores, kansen en een duidelijke vervolgstap.</div>
+
+          <div class="reportWrap">
+            <div class="pdfMock reveal" data-reveal aria-label="PDF preview (wit)">
+              <div class="pdfHeader">
+                <div>
+                  <div class="pdfTitle">Lite QuickScan – AI-automatisering</div>
+                  <div class="pdfSub">Voorbeeld preview • jouw rapport is specifiek voor jullie situatie</div>
+                </div>
+                <div class="pdfBadge">RAPPORT (PDF)</div>
+              </div>
+
+              <div class="pdfGrid">
+                <div class="metric">
+                  <div class="l">Automation Potential</div>
+                  <div class="gauge"><div class="ring" aria-hidden="true"></div><div>
+                    <div class="v">40/100</div>
+                    <div class="s">ruimte voor verbetering</div>
+                  </div></div>
+                </div>
+                <div class="metric">
+                  <div class="l">Leakage (tijd/handwerk)</div>
+                  <div class="gauge"><div class="ring b" aria-hidden="true"></div><div>
+                    <div class="v">42/100</div>
+                    <div class="s">typische quick wins</div>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="pdfTable" aria-hidden="true">
+                <div class="pdfRow"><div class="pillMini">#1</div><div><b>Statusupdates automatiseren</b><br><span>minder interrupts + snellere antwoorden</span></div><div class="pillMini">3–8u/wk</div></div>
+                <div class="pdfRow"><div class="pillMini">#2</div><div><b>Uitzonderingen triage</b><br><span>orders/retouren voorbereiden + routing</span></div><div class="pillMini">5–12u/wk</div></div>
+                <div class="pdfRow"><div class="pillMini">#3</div><div><b>PDF → ERP match</b><br><span>uitlezen + checks + correcties</span></div><div class="pillMini">3–10u/wk</div></div>
+              </div>
+
+              <div class="pdfFooter">
+                <div class="pdfFootNote">Scores en ranges zijn indicatief; we baseren dit in de echte quickscan op jullie input.</div>
+                <div class="pdfBrand">INVENTICA</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="paper reveal" data-reveal>
+                <b>Wat je in de PDF ziet</b>
+                <ul>
+                  <li>Scores (waar sta je nu?)</li>
+                  <li>3–5 AI-kansen (wat kun je doen?)</li>
+                  <li>Impactbandbreedte (wat levert het op?)</li>
+                  <li>Vervolgadvies (wat is logisch?)</li>
+                </ul>
+              </div>
+              <div class="note">De scores in de preview zijn voorbeelden. In het echte rapport baseren we ze op jouw questionnaire + het gesprek.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY INVENTICA -->
+    <section class="section" id="inventica">
+      <div class="wrap">
+        <div class="band tintA">
+          <h2>Waarom Inventica?</h2>
+          <div class="trustbar">
+            <div class="trust reveal" data-reveal><div class="n">150+</div><div class="t">projecten in productie</div></div>
+            <div class="trust reveal" data-reveal><div class="n">20+ jaar</div><div class="t">operationele ervaring</div></div>
+            <div class="trust reveal" data-reveal><div class="n">&lt; 24u</div><div class="t">reactie op vragen</div></div>
+            <div class="trust reveal" data-reveal><div class="n">tot 20u/wk</div><div class="t">minder administratie (quote)</div></div>
+          </div>
+          <div class="paper reveal" data-reveal style="margin-top:12px">
+            <b>Quote</b>
+            <div style="margin-top:8px; color:var(--muted)">“De webapplicatie die ze voor ons hebben gebouwd bespaart ons 20 uur per week aan administratie.”</div>
+            <div class="note">Mark Jansen, CEO (Logistics Pro) (bron: inventica.nl)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORM -->
+    <section class="section" id="start">
+      <div class="wrap">
+        <div class="band tintB">
+          <h2>Plan je gratis Lite QuickScan (30–45 min)</h2>
+          <div class="note" style="margin-top:0">Vul je basisinfo in → kies je tijdslot → ga door naar de vragenlijst.</div>
+
+          <div class="grid2" style="margin-top:14px">
+            <div class="paper" style="background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.08))">
+              <form id="leadForm">
+                <div class="two">
+                  <div>
+                    <label>Naam</label>
+                    <input id="name" required placeholder="Jouw naam" />
+                  </div>
+                  <div>
+                    <label>Telefoon</label>
+                    <input id="phone" required placeholder="06…" />
+                  </div>
+                </div>
+                <div class="two">
+                  <div>
+                    <label>Bedrijfsnaam</label>
+                    <input id="company" required placeholder="Bijv. Example Logistics BV" />
+                  </div>
+                  <div>
+                    <label>Website</label>
+                    <input id="website" placeholder="https://…" />
+                  </div>
+                </div>
+                <div>
+                  <label>E-mail</label>
+                  <input id="email" type="email" required placeholder="naam@bedrijf.nl" />
+                </div>
+                <div>
+                  <label>Waar zit het meeste handwerk? (optioneel)</label>
+                  <textarea id="pain" placeholder="Orders, retouren, facturen, statusvragen, uitzonderingen…"></textarea>
+                </div>
+
+                <button class="btn primary" type="submit">Stap 1: Dien je gegevens in</button>
+
+                <div class="safe">
+                  <b>We gebruiken je gegevens alleen om de sessie voor te bereiden.</b>
+                  <span>Geen sales-geduw. Geen systeemtoegang. Geen verplichtingen.</span>
+                </div>
+              </form>
+            </div>
+
+            <div class="paper hidden" id="boeken">
+              <b>Stap 2: Plan een afspraak (resultaten bespreken)</b>
+              <span style="color:var(--muted); font-size:13px">Na stap 1 kun je meteen een tijdslot kiezen. (Later vervangen we dit door een Calendly embed in dezelfde pagina.)</span>
+              <div style="margin-top:12px">
+                <a id="calLink" class="btn" href="https://calendly.com/" target="_blank" rel="noreferrer" aria-disabled="true">Plan je afspraak</a>
+              </div>
+              <div class="note">Na het boeken: redirect naar de vragenlijst. Link komt ook in je e-mail, zodat je later kunt afmaken.</div>
+
+              <div class="callout" style="margin-top:12px">
+                <b>Stap 3: Next actions</b>
+                <div class="mini">In het gesprek bepalen we wat je op korte termijn wél/niet moet doen. Je krijgt een duidelijke volgorde: quick wins → (optioneel) Advanced Scan → (optioneel) Pilot.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap">
+        <div><strong>Inventica</strong><div style="font-size:12px">AI-first software studio — vakmanschap als fundament, AI als versneller.</div></div>
+        <div style="font-size:12px">© Inventica BV</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold: 0.16});
+    document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+    // Calendly prefill placeholder
+    const BASE_CAL_URL = 'https://calendly.com/';
+    const form = document.getElementById('leadForm');
+    const calLink = document.getElementById('calLink');
+    function buildCalendlyUrl({name, email}){
+      const u = new URL(BASE_CAL_URL);
+      if(name) u.searchParams.set('name', name);
+      if(email) u.searchParams.set('email', email);
+      return u.toString();
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+      // Reveal step 2 only after step 1 is completed.
+      const boeken = document.getElementById('boeken');
+      boeken.classList.remove('hidden');
+
+      // Enable planning CTA.
+      calLink.href = buildCalendlyUrl({name, email});
+      calLink.classList.add('primary');
+      calLink.setAttribute('aria-disabled', 'false');
+
+      boeken.scrollIntoView({behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
