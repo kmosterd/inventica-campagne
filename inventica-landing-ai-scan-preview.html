@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gratis Lite Scan — Slimme automatisering met AI | Inventica</title>
+  <meta name="description" content="Voor groothandel en logistiek. Boek direct een gratis Lite scan (30–45 min) en ontdek 3–5 concrete automatiseringskansen met AI." />
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --panel:#0f1624;
+      --text:#e9eef8;
+      --muted:#a7b4cc;
+      --line:rgba(255,255,255,.10);
+      --brand:#7c5cff;
+      --brand2:#19d3ff;
+      --ok:#39d98a;
+      --shadow: 0 20px 70px rgba(0,0,0,.55);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(900px 500px at 15% 0%, rgba(124,92,255,.25), transparent 60%),
+                  radial-gradient(800px 500px at 90% 10%, rgba(25,211,255,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(160%) blur(10px);
+      background:rgba(11,15,23,.60);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:16px 0; gap:18px}
+    .logo{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px}
+    .pill{display:flex; gap:10px; align-items:center}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 16px; border-radius:999px; border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      text-decoration:none; font-weight:650; letter-spacing:.2px;
+    }
+    .btn.primary{
+      border-color: rgba(124,92,255,.55);
+      background: linear-gradient(90deg, rgba(124,92,255,.9), rgba(25,211,255,.75));
+      color:#07101a;
+    }
+    .hero{padding:68px 0 24px}
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      color:var(--muted); text-transform:uppercase; letter-spacing:.14em;
+      font-weight:700; font-size:12px;
+    }
+    .kicker .dot{width:8px; height:8px; border-radius:99px; background:linear-gradient(90deg,var(--brand),var(--brand2))}
+    h1{font-size:44px; line-height:1.05; margin:14px 0 14px; letter-spacing:-.02em}
+    .sub{font-size:18px; color:var(--muted); max-width:70ch}
+    .grid{
+      display:grid; grid-template-columns: 1.1fr .9fr; gap:24px;
+      align-items:start;
+      margin-top:30px;
+    }
+    .card{
+      background: rgba(15,22,36,.72);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card.pad{padding:22px}
+    .trust{display:flex; gap:14px; flex-wrap:wrap; margin-top:18px; color:var(--muted); font-size:13px}
+    .trust b{color:var(--text)}
+    .section{padding:56px 0; border-top:1px solid var(--line)}
+    h2{font-size:28px; margin:0 0 12px; letter-spacing:-.01em}
+    .label{color:var(--muted); text-transform:uppercase; letter-spacing:.14em; font-size:12px; font-weight:750}
+    .cols{display:grid; grid-template-columns: 1fr 1fr; gap:18px}
+    ul{margin:12px 0 0; padding-left:18px; color:var(--muted)}
+    li{margin:8px 0}
+    .cards{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin-top:16px}
+    .mini{padding:16px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+    .mini h3{margin:0 0 6px; font-size:15px}
+    .mini p{margin:0; color:var(--muted); font-size:13px}
+    .steps{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin-top:16px}
+    .step{padding:16px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+    .step .n{font-weight:900; color:rgba(25,211,255,.9)}
+    .faq{margin-top:10px}
+    details{
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:rgba(255,255,255,.03);
+      padding:12px 14px;
+      margin:10px 0;
+    }
+    summary{cursor:pointer; font-weight:750}
+    details p{color:var(--muted); margin:10px 0 0}
+    .cal-note{font-size:12px; color:var(--muted); margin-top:10px}
+    .form{display:grid; gap:12px; margin-top:12px}
+    label{font-size:12px; color:var(--muted); font-weight:700}
+    input, select, textarea{
+      width:100%; padding:12px 12px;
+      border-radius:12px; border:1px solid var(--line);
+      background:rgba(11,15,23,.55); color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:96px; resize:vertical}
+    .two{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    footer{padding:40px 0; color:var(--muted); border-top:1px solid var(--line)}
+    .small{font-size:12px}
+    @media (max-width: 980px){
+      h1{font-size:36px}
+      .grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .cols{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr}
+      header{position:relative}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <div class="logo">Inventica</div>
+        <div class="pill">
+          <a class="btn" href="#wat-is-dit">Wat is dit?</a>
+          <a class="btn primary" href="#boeken">Plan je Lite scan</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker"><span class="dot"></span> SLIMME AUTOMATISERING MET AI</div>
+        <h1>Minder handwerk. Minder fouten. Snellere doorlooptijd.</h1>
+        <p class="sub">Voor groothandel en logistiek waar processen tussen systemen hangen. Wij combineren AI met stevige API‑integraties om werk uit handen te nemen — zonder black box.</p>
+
+        <div class="grid">
+          <div class="card pad">
+            <div class="label">Voor wie</div>
+            <h2 style="margin-top:8px">Groothandel & logistiek (50–1000 fte)</h2>
+            <p class="sub" style="margin:0">Als je team veel schakelt tussen mail, Excel, ERP/boekhouding en portals, zit daar bijna altijd directe winst.</p>
+            <div class="trust">
+              <span><b>150+</b> projecten in productie</span>
+              <span><b>20+</b> jaar ervaring</span>
+              <span><b>&lt; 24u</b> response support</span>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:18px">
+              <a class="btn primary" href="#boeken">Plan gratis Lite scan</a>
+              <a class="btn" href="#use-cases">Bekijk voorbeelden</a>
+            </div>
+            <div class="cal-note">Tip: wil je eerst checken of het zinvol is? Boek dan een kort gesprek — we houden het praktisch.</div>
+          </div>
+
+          <div class="card pad" id="wat-is-dit">
+            <div class="label">Gratis Lite scan (30–45 min)</div>
+            <h2 style="margin-top:8px">Je krijgt 3–5 kansen + een eerste haalbaarheidscheck</h2>
+            <ul>
+              <li>3–5 concrete automatiseringskansen (gericht op jullie proces)</li>
+              <li>Grove impactinschatting (tijd, fouten, doorlooptijd)</li>
+              <li>Welke stukken AI helpen (triage/samenvatten/uitzonderingen) vs. waar ‘gewone’ automatisering beter is</li>
+              <li>Advies voor een betaalde Advanced scan of pilot (alleen als het klopt)</li>
+            </ul>
+            <div style="margin-top:14px" class="small">Geen toegang tot jullie systemen nodig voor Lite. Implementatie doen we pas in een betaalde pilot.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="label">Herkenbaar?</div>
+        <h2>Als je team veel schakelt tussen systemen, verlies je elke dag marge.</h2>
+        <div class="cols">
+          <div class="mini">
+            <h3>Handwerk tussen tools</h3>
+            <p>Copy‑paste tussen mail/Excel/ERP/portals zorgt voor vertraging en fouten.</p>
+          </div>
+          <div class="mini">
+            <h3>Uitzonderingen slokken tijd op</h3>
+            <p>Spoed, backorders, afwijkende adressen: precies waar slimme automatisering verschil maakt.</p>
+          </div>
+          <div class="mini">
+            <h3>Informatie is verspreid</h3>
+            <p>Mailboxen, losse lijsten, meerdere systemen — niemand ziet het volledige plaatje.</p>
+          </div>
+          <div class="mini">
+            <h3>Rapportages zijn achteraf</h3>
+            <p>Realtijd inzicht vraagt om data‑workflows, niet om nog een Excel export.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="use-cases">
+      <div class="wrap">
+        <div class="label">Voorbeelden</div>
+        <h2>Wat we in groothandel & logistiek vaak automatiseren</h2>
+        <div class="cards">
+          <div class="mini"><h3>Order‑triage & uitzonderingen</h3><p>AI herkent afwijkingen en zet de juiste actie klaar (of routeert naar de juiste collega).</p></div>
+          <div class="mini"><h3>Document- & e-mailverwerking</h3><p>Inkomende mail classificeren, samenvatten en omzetten naar taken in jullie workflow.</p></div>
+          <div class="mini"><h3>Offerte → order → factuur</h3><p>Minder handwerk, meer validatie. Integraties met o.a. boekhouding/ERP (bv. Exact).</p></div>
+          <div class="mini"><h3>Retouren & claims</h3><p>Standaardvragen automatisch afhandelen, uitzonderingen naar de juiste specialist.</p></div>
+          <div class="mini"><h3>Status updates</h3><p>Proactieve updates naar klanten zonder dat je team alles handmatig hoeft te sturen.</p></div>
+          <div class="mini"><h3>Dashboards die wél kloppen</h3><p>Realtijd inzicht door data uit systemen slim te verbinden (API’s/webhooks).</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="label">Aanpak</div>
+        <h2>AI waar het waarde toevoegt. Automatisering waar het stabiel moet zijn.</h2>
+        <p class="sub">Veel AI‑projecten blijven hangen in demo’s. Wij bouwen en onderhouden software die in productie draait: webapps, API‑koppelingen en slimme automatiseringen. Geen hype — wel meetbare winst.</p>
+        <div class="steps">
+          <div class="step"><div class="n">01</div><h3 style="margin:8px 0 6px">Lite scan (gratis)</h3><p style="margin:0; color:var(--muted)">Globaal proces + kansen + eerste haalbaarheidscheck.</p></div>
+          <div class="step"><div class="n">02</div><h3 style="margin:8px 0 6px">Advanced scan (betaald)</h3><p style="margin:0; color:var(--muted)">Meekijken in systemen, procesmapping, prioritering en pilot‑backlog.</p></div>
+          <div class="step"><div class="n">03</div><h3 style="margin:8px 0 6px">Pilot (betaald, 2–4 weken)</h3><p style="margin:0; color:var(--muted)">1 use-case live in productie, meetbaar resultaat + overdracht.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="boeken">
+      <div class="wrap">
+        <div class="grid" style="margin-top:0">
+          <div class="card pad">
+            <div class="label">Plan direct</div>
+            <h2 style="margin-top:8px">Boek je gratis Lite scan</h2>
+            <p class="sub" style="margin:0">Plan direct in Calendly. Als je wilt, kun je vooraf 5 korte vragen invullen — dan is de sessie extra scherp.</p>
+            <div class="mini" style="margin-top:14px">
+              <strong>Calendly embed placeholder</strong>
+              <p style="margin:8px 0 0; color:var(--muted)">Vervang dit blok door je Calendly embed-code of linkknop.</p>
+              <div style="margin-top:12px">
+                <a class="btn primary" href="https://calendly.com/" target="_blank" rel="noreferrer">Open Calendly</a>
+              </div>
+            </div>
+            <div class="cal-note">Tip: in Calendly kun je ‘Required Questions’ toevoegen (processen, systemen, doel). Dan heb je het formulier eigenlijk ingebouwd.</div>
+          </div>
+
+          <div class="card pad">
+            <div class="label">Snelle intake (optioneel)</div>
+            <h2 style="margin-top:8px">2 minuten — zodat wij ons kunnen voorbereiden</h2>
+            <form class="form">
+              <div class="two">
+                <div>
+                  <label>Bedrijfsnaam</label>
+                  <input placeholder="Bijv. Example Logistics BV" />
+                </div>
+                <div>
+                  <label>Website</label>
+                  <input placeholder="https://…" />
+                </div>
+              </div>
+              <div class="two">
+                <div>
+                  <label>Rol</label>
+                  <select>
+                    <option>COO / Operations</option>
+                    <option>Finance</option>
+                    <option>IT</option>
+                    <option>Directie</option>
+                    <option>Anders</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Medewerkers (range)</label>
+                  <select>
+                    <option>50–100</option>
+                    <option>100–250</option>
+                    <option>250–500</option>
+                    <option>500–1000</option>
+                    <option>1000+</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label>Waar zit het meeste handwerk?</label>
+                <input placeholder="Bijv. orderverwerking, retouren, facturen, planning…" />
+              </div>
+              <div>
+                <label>Welke systemen gebruiken jullie?</label>
+                <input placeholder="Bijv. Exact, AFAS, MS 365, WMS, portals…" />
+              </div>
+              <div>
+                <label>Wat wil je binnen 90 dagen verbeteren?</label>
+                <textarea placeholder="Bijv. minder handwerk, snellere doorlooptijd, minder fouten, beter inzicht…"></textarea>
+              </div>
+              <a class="btn primary" href="#boeken">Ga naar Calendly om te boeken</a>
+              <div class="small">Dit formulier is optioneel. Je kunt ook direct boeken en de vragen in Calendly beantwoorden.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="label">FAQ</div>
+        <h2>Veelgestelde vragen</h2>
+        <div class="faq">
+          <details>
+            <summary>Is de Lite scan echt gratis?</summary>
+            <p>Ja. De Lite scan is vrijblijvend. Als we daarna een Advanced scan of pilot adviseren, is dat pas een betaalde stap.</p>
+          </details>
+          <details>
+            <summary>Moeten jullie in onze systemen?</summary>
+            <p>Niet voor Lite. Voor Advanced/pilot meestal wel, liefst met minimale (read‑only) toegang waar mogelijk.</p>
+          </details>
+          <details>
+            <summary>Doen jullie ook automatisering zonder AI?</summary>
+            <p>Zeker. We zetten AI alleen in waar het aantoonbaar helpt (triage/samenvatten/uitzonderingen). Stabiliteit en onderhoudbaarheid staan voorop.</p>
+          </details>
+          <details>
+            <summary>Hoe zit het met AVG?</summary>
+            <p>We werken met dataminimalisatie, logging en duidelijke grenzen. Waar nodig kiezen we voor private verwerking en strikte toegangscontrole.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap">
+        <div>
+          <strong>Inventica</strong>
+          <div class="small">AI-first software studio — vakmanschap als fundament, AI als versneller.</div>
+        </div>
+        <div class="small">© Inventica BV</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

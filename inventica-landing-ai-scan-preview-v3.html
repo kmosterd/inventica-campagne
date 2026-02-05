@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gratis Lite Quickscan (30–45 min) — Slimme automatisering met AI | Inventica</title>
+  <meta name="description" content="Voor groothandel en logistiek. Doe de gratis Lite Quickscan (30–45 min) en krijg 3–5 concrete automatiseringskansen + grove impactinschatting." />
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --panel:#0f1624;
+      --text:#e9eef8;
+      --muted:#a7b4cc;
+      --line:rgba(255,255,255,.10);
+      --brand:#7c5cff;
+      --brand2:#19d3ff;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(900px 520px at 15% 0%, rgba(124,92,255,.22), transparent 60%),
+        radial-gradient(860px 520px at 90% 10%, rgba(25,211,255,.16), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+    a{color:inherit}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(160%) blur(10px);
+      background:rgba(11,15,23,.60);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:14px}
+    .logo{font-weight:850; letter-spacing:.2px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:11px 14px; border-radius:999px; border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      text-decoration:none; font-weight:650;
+      cursor:pointer;
+    }
+    .btn.primary{
+      border-color: rgba(124,92,255,.55);
+      background: linear-gradient(90deg, rgba(124,92,255,.9), rgba(25,211,255,.75));
+      color:#07101a;
+    }
+    .hero{padding:54px 0 18px}
+    .kicker{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+    .tag{
+      font-size:12px; font-weight:850;
+      text-transform:uppercase; letter-spacing:.14em;
+      padding:8px 10px; border-radius:999px;
+      border:1px solid rgba(124,92,255,.45);
+      background:rgba(124,92,255,.14);
+    }
+    .tag.alt{border-color:rgba(25,211,255,.35); background:rgba(25,211,255,.10)}
+    h1{font-size:42px; line-height:1.05; margin:12px 0 12px; letter-spacing:-.02em}
+    .sub{font-size:18px; color:var(--muted); max-width:75ch; margin:0}
+    .grid{display:grid; grid-template-columns: 1.1fr .9fr; gap:16px; margin-top:18px; align-items:start}
+    .card{background: rgba(15,22,36,.72); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .pad{padding:18px}
+    .trust{display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; color:var(--muted); font-size:13px}
+    .trust b{color:var(--text)}
+    .section{padding:34px 0; border-top:1px solid var(--line)}
+    h2{font-size:24px; margin:0 0 10px; letter-spacing:-.01em}
+    .row{display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-top:12px}
+    .mini{padding:14px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+    .mini h3{margin:0 0 6px; font-size:15px; display:flex; gap:8px; align-items:center}
+    .mini p{margin:0; color:var(--muted); font-size:13px}
+    .small{font-size:12px; color:var(--muted)}
+
+    /* form */
+    form{display:grid; gap:12px; margin-top:10px}
+    label{font-size:12px; color:var(--muted); font-weight:750}
+    input, textarea{
+      width:100%; padding:12px 12px;
+      border-radius:12px; border:1px solid var(--line);
+      background:rgba(11,15,23,.55); color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:84px; resize:vertical}
+    .two{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+
+    /* visual */
+    .vis{border:1px solid var(--line); border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); padding:14px; overflow:hidden}
+    .vis svg{width:100%; height:auto; display:block}
+
+    /* calendly section (hidden until form submit) */
+    .hidden{display:none}
+    details{border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.03); padding:10px 12px; margin:10px 0}
+    summary{cursor:pointer; font-weight:750}
+    details p{color:var(--muted); margin:8px 0 0}
+
+    footer{padding:28px 0; color:var(--muted); border-top:1px solid var(--line)}
+    @media (max-width: 980px){
+      h1{font-size:34px}
+      .grid{grid-template-columns:1fr}
+      .row{grid-template-columns:1fr}
+      .two{grid-template-columns:1fr}
+      header{position:relative}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <div class="logo">Inventica</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <a class="btn" href="#wat">Wat is het?</a>
+          <a class="btn primary" href="#start">Start quickscan</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="wat">
+      <div class="wrap">
+        <div class="kicker">
+          <span class="tag">Gratis Lite Quickscan</span>
+          <span class="tag alt">30–45 min</span>
+          <span class="tag alt">Groothandel & logistiek</span>
+        </div>
+        <h1>Waar lekt er nu tijd weg in jullie order- en backofficeflow?</h1>
+        <p class="sub">In één korte sessie krijg je <b>3–5 concrete kansen</b> voor <b>slimme automatisering met AI</b> + een grove impactinschatting. Zonder toegang tot jullie systemen. Daarna kun je (alleen als het klopt) kiezen voor een betaalde Advanced scan of pilot.</p>
+
+        <div class="grid">
+          <!-- LEFT: quick form (step 1) -->
+          <div class="card pad" id="start">
+            <h2>Stap 1 — 2 minuten basisgegevens</h2>
+            <p class="small" style="margin:0">Vul dit kort in. Daarna plan je direct je tijdslot.</p>
+            <form id="leadForm">
+              <div class="two">
+                <div>
+                  <label>Naam</label>
+                  <input id="name" required placeholder="Jouw naam" />
+                </div>
+                <div>
+                  <label>Telefoon</label>
+                  <input id="phone" required placeholder="06…" />
+                </div>
+              </div>
+              <div class="two">
+                <div>
+                  <label>Bedrijfsnaam</label>
+                  <input id="company" required placeholder="Bijv. Example Logistics BV" />
+                </div>
+                <div>
+                  <label>Website</label>
+                  <input id="website" placeholder="https://…" />
+                </div>
+              </div>
+              <div>
+                <label>E-mail (voor uitnodiging)</label>
+                <input id="email" type="email" required placeholder="naam@bedrijf.nl" />
+              </div>
+              <div>
+                <label>Waar zit het meeste handwerk? (optioneel)</label>
+                <textarea id="pain" placeholder="Bijv. orderverwerking, retouren, facturen, statusvragen…"></textarea>
+              </div>
+              <button class="btn primary" type="submit">Stap 2 — Plan je tijdslot</button>
+              <div class="small">We gebruiken je gegevens alleen om de quickscan te plannen en ons voor te bereiden.</div>
+            </form>
+
+            <div class="trust"><span><b>150+</b> projecten in productie</span><span><b>20+</b> jaar ervaring</span><span><b>&lt; 24u</b> support response</span></div>
+          </div>
+
+          <!-- RIGHT: visual + outcomes -->
+          <div>
+            <div class="vis" aria-label="Visualisatie quickscan">
+              <svg viewBox="0 0 560 340" role="img" aria-label="Quick wins flow">
+                <defs>
+                  <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#7c5cff" stop-opacity=".95" />
+                    <stop offset="1" stop-color="#19d3ff" stop-opacity=".85" />
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="560" height="340" rx="18" fill="rgba(11,15,23,.55)" />
+                <text x="28" y="34" fill="#a7b4cc" font-family="ui-sans-serif, system-ui" font-size="12" letter-spacing=".12em">QUICKSCAN = KANSEN + IMPACT</text>
+
+                <g font-family="ui-sans-serif, system-ui" font-size="13">
+                  <rect x="28" y="78" width="150" height="62" rx="14" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)" />
+                  <text x="48" y="106" fill="#e9eef8" font-weight="800">Inkomend</text>
+                  <text x="48" y="126" fill="#a7b4cc">mail • portal • EDI</text>
+
+                  <rect x="206" y="62" width="170" height="94" rx="14" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)" />
+                  <text x="226" y="92" fill="#e9eef8" font-weight="900">AI triage</text>
+                  <text x="226" y="112" fill="#a7b4cc">classificeren</text>
+                  <text x="226" y="132" fill="#a7b4cc">samenvatten</text>
+                  <text x="226" y="152" fill="#a7b4cc">uitzonderingen</text>
+
+                  <rect x="404" y="78" width="128" height="62" rx="14" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)" />
+                  <text x="424" y="106" fill="#e9eef8" font-weight="800">Workflow</text>
+                  <text x="424" y="126" fill="#a7b4cc">taken • checks</text>
+
+                  <rect x="160" y="214" width="150" height="62" rx="14" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)" />
+                  <text x="180" y="242" fill="#e9eef8" font-weight="800">ERP/Exact</text>
+                  <text x="180" y="262" fill="#a7b4cc">orders • facturen</text>
+
+                  <rect x="340" y="214" width="192" height="62" rx="14" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)" />
+                  <text x="360" y="242" fill="#e9eef8" font-weight="800">Resultaat</text>
+                  <text x="360" y="262" fill="#a7b4cc">minder werk • meer grip</text>
+                </g>
+
+                <g stroke="url(#g)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".95">
+                  <path d="M 178 109 C 194 109, 194 109, 206 109" />
+                  <path d="M 376 109 C 392 109, 392 109, 404 109" />
+                  <path d="M 290 156 C 290 182, 240 196, 240 214" />
+                  <path d="M 468 140 C 468 178, 436 192, 436 214" />
+                </g>
+
+                <text x="28" y="314" fill="#a7b4cc" font-family="ui-sans-serif, system-ui" font-size="12">AI voor variatie. Integraties voor stabiliteit.</text>
+              </svg>
+            </div>
+
+            <div class="row" style="margin-top:12px">
+              <div class="mini"><h3>✅ Waar je op uitkomt</h3><p>Een lijst met 3–5 quick wins (met een logische volgorde).</p></div>
+              <div class="mini"><h3>✅ Wat het oplevert</h3><p>Grove impact: tijdwinst, minder fouten, kortere doorlooptijd.</p></div>
+              <div class="mini"><h3>✅ Wat het vraagt</h3><p>Welke data/systemen nodig zijn + risico’s/haalbaarheid op hoofdlijnen.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY / REASONS (short, confrontational) -->
+    <section class="section">
+      <div class="wrap">
+        <h2>Waarom dit bijna altijd loont</h2>
+        <div class="row">
+          <div class="mini"><h3>Copy‑paste kost marge</h3><p>Handwerk tussen systemen is traag en foutgevoelig — en groeit mee met volume.</p></div>
+          <div class="mini"><h3>Uitzonderingen domineren</h3><p>AI is juist sterk in variatie: triage, samenvatten en afwijkingen herkennen.</p></div>
+          <div class="mini"><h3>Sneller = beter</h3><p>Snellere verwerking en betere updates schelen escalaties en onderbrekingen.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDLY (step 2) -->
+    <section class="section" id="boeken">
+      <div class="wrap">
+        <div class="card pad" id="calendlySection" class="hidden">
+          <h2>Stap 2 — Kies je tijdslot</h2>
+          <p class="small" style="margin:0">Plaats hier jullie Calendly embed. We kunnen naam/e-mail vooraf invullen (phone/pain gebruiken we intern).</p>
+          <div class="mini" style="margin-top:12px">
+            <strong>Calendly embed placeholder</strong>
+            <p style="margin:8px 0 0; color:var(--muted)">Vervang dit door jullie embed-code of event link.</p>
+            <div style="margin-top:12px">
+              <a id="calLink" class="btn primary" href="https://calendly.com/" target="_blank" rel="noreferrer">Plan de quickscan in Calendly</a>
+            </div>
+          </div>
+          <div class="small" style="margin-top:10px">Tip: zet 5–7 verplichte vragen in Calendly (proces, systemen, volume, grootste pijnpunt) zodat de scan meteen scherp is.</div>
+        </div>
+
+        <div class="card pad" style="margin-top:12px">
+          <h2>Korte FAQ</h2>
+          <details>
+            <summary>Is de quickscan echt gratis?</summary>
+            <p>Ja. De Lite quickscan is vrijblijvend. Advanced/pilot zijn betaalde vervolgstappen en alleen relevant als er duidelijke winst te halen is.</p>
+          </details>
+          <details>
+            <summary>Moeten jullie in onze systemen?</summary>
+            <p>Niet voor Lite. Voor Advanced/pilot meestal wel (liefst minimale, read‑only toegang waar mogelijk).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap">
+        <div><strong>Inventica</strong><div class="small">AI-first software studio — vakmanschap als fundament, AI als versneller.</div></div>
+        <div class="small">© Inventica BV</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // NOTE: This is a preview. Replace BASE_CAL_URL with your actual Calendly event URL.
+    const BASE_CAL_URL = 'https://calendly.com/';
+
+    const form = document.getElementById('leadForm');
+    const calLink = document.getElementById('calLink');
+
+    function buildCalendlyUrl({name, email}){
+      // Calendly supports prefill via query params for many setups.
+      // Keep it simple: name + email.
+      const u = new URL(BASE_CAL_URL);
+      if(name) u.searchParams.set('name', name);
+      if(email) u.searchParams.set('email', email);
+      return u.toString();
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const url = buildCalendlyUrl({name, email});
+      calLink.href = url;
+
+      // Scroll to booking step.
+      document.getElementById('boeken').scrollIntoView({behavior:'smooth'});
+
+      // Optional: open Calendly immediately in new tab after submit.
+      // window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# OpenClaw personal/workspace files
+memory/
+MEMORY.md
+USER.md
+IDENTITY.md
+SOUL.md
+TOOLS.md
+AGENTS.md
+HEARTBEAT.md
+BOOTSTRAP.md
+
+# System
+.DS_Store
